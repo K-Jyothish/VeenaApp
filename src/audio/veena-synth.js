@@ -341,7 +341,7 @@ export class VeenaAudioEngine {
     const now = this.ctx.currentTime;
     const droneGain = this.ctx.createGain();
     droneGain.gain.setValueAtTime(0.0001, now);
-    droneGain.gain.linearRampToValueAtTime(this.droneVolume, now + 1.5);
+    droneGain.gain.linearRampToValueAtTime(this.droneVolume, now + 1.0);
 
     const ratios = [0.75, 1.0, 1.0, 0.5];
     const oscs = [];
@@ -382,27 +382,36 @@ export class VeenaAudioEngine {
   }
 
   stopDrone() {
-    if (!this.droneNodes) return;
+    if (!this.droneNodes) {
+      this.isDronePlaying = false;
+      return;
+    }
+
     const now = this.ctx.currentTime;
-    this.droneNodes.droneGain.gain.linearRampToValueAtTime(0.0001, now + 0.8);
+    try {
+      this.droneNodes.droneGain.gain.cancelScheduledValues(now);
+      this.droneNodes.droneGain.gain.setValueAtTime(this.droneNodes.droneGain.gain.value, now);
+      this.droneNodes.droneGain.gain.linearRampToValueAtTime(0.0001, now + 0.15);
+    } catch (e) {}
+
+    const oldNodes = this.droneNodes;
+    this.droneNodes = null;
+    this.isDronePlaying = false;
 
     setTimeout(() => {
-      if (this.droneNodes) {
-        this.droneNodes.oscs.forEach(({ osc, lfo }) => {
+      if (oldNodes && oldNodes.oscs) {
+        oldNodes.oscs.forEach(({ osc, lfo }) => {
           try { osc.stop(); } catch (e) {}
           try { lfo.stop(); } catch (e) {}
         });
-        this.droneNodes = null;
       }
-    }, 850);
-
-    this.isDronePlaying = false;
+    }, 180);
   }
 
   restartDrone() {
     if (this.isDronePlaying) {
       this.stopDrone();
-      setTimeout(() => this.startDrone(), 300);
+      setTimeout(() => this.startDrone(), 200);
     }
   }
 

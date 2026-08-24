@@ -446,6 +446,9 @@ class VeenaApp {
     window.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
 
+      // Ignore key repeat events when holding down a key (e.g. key 'M')
+      if (e.repeat) return;
+
       const keyMap = {
         'a': { fret: 0 },   // Sa
         's': { fret: 1 },   // Ri1
@@ -498,8 +501,9 @@ class VeenaApp {
           }
         }
       } else if (key === 'm') {
-        this.audio.toggleDrone();
-        this.droneBtn.classList.toggle('btn-active', this.audio.isDronePlaying);
+        e.preventDefault();
+        const isPlaying = this.audio.toggleDrone();
+        this.droneBtn.classList.toggle('btn-active', isPlaying);
       }
     });
 
