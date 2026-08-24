@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Saraswati Veena Studio | Authentic Carnatic Instrument Simulator</title>
+  <meta name="description" content="Authentic Saraswati Veena simulator with photorealistic Kudam body, Yali headstock, Metta brass bridge, Javari metallic buzz sound engine, 24 brass frets, 2-handed left/right hand playing ergonomics, Gamaka pitch bending, and song tutor." />
+  <script type="module" crossorigin src="./assets/index-NZUrTF__.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BvK_SYz1.css">
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="header">
+    <div class="brand-container">
+      <div class="brand-logo" id="logo-icon">🪕</div>
+      <div>
+        <h1 class="brand-title">Saraswati Veena Studio</h1>
+        <p class="brand-subtitle">Authentic Carnatic Instrument Simulator • सरस्वती वीणा</p>
+      </div>
+    </div>
+
+    <!-- Quick Audio & View Controls -->
+    <div class="quick-controls">
+      <!-- Play Mode Selector (2-Handed vs Direct Touch) -->
+      <div class="control-group">
+        <label for="play-mode-select" class="control-label">Mode:</label>
+        <select id="play-mode-select" class="select-input">
+          <option value="two-handed">🖐️ 2-Hand Realism (Fret + Bridge Pluck)</option>
+          <option value="direct">⚡ Direct Touch Play</option>
+        </select>
+      </div>
+
+      <!-- Base Tonic Shruti Selector -->
+      <div class="control-group">
+        <label for="tonic-select" class="control-label">Shruti:</label>
+        <select id="tonic-select" class="select-input"></select>
+      </div>
+
+      <!-- Master Volume -->
+      <div class="control-group">
+        <label for="volume-slider" class="control-label">🔊</label>
+        <input type="range" id="volume-slider" class="range-slider" min="0" max="1" step="0.05" value="0.85" style="width: 65px;" />
+      </div>
+
+      <!-- Tanpura Drone Toggle -->
+      <button id="drone-btn" class="btn" title="Toggle Tanpura Background Drone">
+        <span>🪕 Tanpura Drone</span>
+      </button>
+
+      <!-- View Switcher (Full Veena vs Mobile Pocket View) -->
+      <button id="view-toggle-btn" class="btn btn-primary" title="Switch view layout">
+        <span id="view-icon">📱</span> <span id="view-label">Mobile Pocket View</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Feature Toolbar Grid -->
+  <section class="toolbar-grid">
+
+    <!-- Card 1: Carnatic Raga Guide -->
+    <div class="tool-card">
+      <div class="card-header">
+        <span>🎶 Raga Visual Guide</span>
+        <span id="raga-swara-count" style="font-size: 0.75rem; color: var(--gold-light);">Select Raga</span>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <select id="raga-select" class="select-input" style="flex: 1;">
+          <option value="">All Swaras (Free Play)</option>
+        </select>
+        <button id="clear-raga-btn" class="btn" style="padding: 0.3rem 0.6rem;">Clear</button>
+      </div>
+      <p id="raga-desc" style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.2;">Highlights active swaras on frets.</p>
+    </div>
+
+    <!-- Card 2: Gamaka Pitch Bending -->
+    <div class="tool-card">
+      <div class="card-header">
+        <span>〰️ Gamaka (Pitch Deflection)</span>
+        <span id="gamaka-val" style="font-size: 0.8rem; color: var(--gold-glow);">0 semitones</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span style="font-size: 0.75rem;">Flat</span>
+        <input type="range" id="gamaka-slider" class="range-slider" min="-2" max="4" step="0.1" value="0" style="flex: 1;" />
+        <span style="font-size: 0.75rem;">Sharp</span>
+        <button id="reset-gamaka-btn" class="btn" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Reset</button>
+      </div>
+    </div>
+
+    <!-- Card 3: Guided Song Tutor -->
+    <div class="tool-card">
+      <div class="card-header">
+        <span>📖 Guided Song Tutor</span>
+        <span id="tutor-score" style="font-size: 0.75rem; color: var(--gold-glow);">Score: 0</span>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <select id="lesson-select" class="select-input" style="flex: 1;">
+          <option value="">Choose a Lesson...</option>
+        </select>
+        <button id="toggle-tutor-btn" class="btn btn-primary" style="padding: 0.3rem 0.7rem;">Start</button>
+      </div>
+      <div id="tutor-prompt" style="font-size: 0.8rem; color: var(--gold-light); font-weight: bold; height: 18px;"></div>
+    </div>
+
+    <!-- Card 4: Tala Metronome & Audio Recorder -->
+    <div class="tool-card">
+      <div class="card-header">
+        <span>🥁 Tala & Recorder</span>
+        <span id="tala-beat-display" style="font-size: 0.8rem; color: var(--gold-glow); font-weight: bold;">Beat: --</span>
+      </div>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+        <select id="tala-select" class="select-input" style="flex: 1;">
+          <option value="adi">Adi Talam (8)</option>
+          <option value="rupaka">Rupaka Talam (3)</option>
+          <option value="misra-chapu">Misra Chapu (7)</option>
+        </select>
+        <input type="number" id="bpm-input" class="select-input" value="80" min="40" max="200" style="width: 55px;" />
+        <button id="tala-btn" class="btn">Start Tala</button>
+        <button id="record-btn" class="btn btn-active">🔴 Record</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Main Playing Area -->
+  <main class="main-content">
+
+    <!-- View A: Authentic Saraswati Veena Instrument Layout -->
+    <section id="fretboard-view" class="veena-instrument-wrapper">
+
+      <!-- Octave Jump Quick Controls for Neck Navigation -->
+      <div class="neck-navigator-bar">
+        <div style="font-size: 0.85rem; font-weight: bold; color: var(--gold-primary); display: flex; align-items: center; gap: 0.5rem;">
+          <span>👈 Left Hand Fret Position:</span>
+          <span id="left-hand-status" class="lh-badge">Fret 0 (Open String)</span>
+        </div>
+        <div class="octave-jump-group">
+          <button class="btn jump-btn" data-jump-fret="0">Mandra (Frets 0-4)</button>
+          <button class="btn jump-btn" data-jump-fret="5">Madhya (Frets 5-11)</button>
+          <button class="btn jump-btn" data-jump-fret="12">Tara (Frets 12-24)</button>
+        </div>
+      </div>
+
+      <!-- Complete Physical Veena Anatomy Container -->
+      <div class="veena-body-container">
+        
+        <!-- 1. Left End: Carved Yali Headstock Artwork -->
+        <div class="veena-headstock-art">
+          <img src="./images/yali.png" alt="Saraswati Veena Carved Yali Headstock" class="veena-art-img yali-art" />
+          <div class="art-overlay-label">Yali Headstock & Swarakai</div>
+        </div>
+
+        <!-- 2. Middle: Long Wooden Neck (Dandi) & 24 Brass Frets -->
+        <div class="veena-neck-wrapper" id="veena-neck-wrapper">
+          <div class="veena-neck" id="veena-neck-container">
+            <!-- Frets and string nodes dynamically rendered via JS -->
+          </div>
+        </div>
+
+        <!-- 3. Right End: Photorealistic Kudam Resonator & Metta Brass Bridge Artwork -->
+        <div class="veena-kudam-art">
+          <img src="./images/kudam.png" alt="Saraswati Veena Kudam Resonator Bowl & Metta Bridge" class="veena-art-img kudam-art" />
+          <div class="metta-bridge-hotspot" title="Metta Brass Bridge">
+            <span style="font-size: 0.65rem; color: #ffd700; font-weight: bold; background: rgba(0,0,0,0.7); padding: 2px 6px; border-radius: 4px;">BRASS METTA BRIDGE</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right-Hand Fixed Plucking Station (Bridge / Kudam Area) -->
+      <div class="right-hand-plucking-station">
+        <div class="station-header">
+          <span>👉 Right-Hand Plucking Zone (Meettu / Bridge Station)</span>
+          <span id="rh-strike-indicator" class="rh-indicator">Ready to Pluck</span>
+        </div>
+        <div class="pluck-buttons-grid">
+          <!-- Main Melody Strings Pluck Buttons -->
+          <button class="pluck-btn melody-pluck" data-pluck-str="0">
+            <span class="pluck-title">String 1 (Low Sa)</span>
+            <span class="pluck-sub">Mandra Sa</span>
+          </button>
+          <button class="pluck-btn melody-pluck" data-pluck-str="1">
+            <span class="pluck-title">String 2 (Low Pa)</span>
+            <span class="pluck-sub">Mandra Pa</span>
+          </button>
+          <button class="pluck-btn melody-pluck" data-pluck-str="2">
+            <span class="pluck-title">String 3 (Mid Sa)</span>
+            <span class="pluck-sub">Madhya Sa [Main]</span>
+          </button>
+          <button class="pluck-btn melody-pluck" data-pluck-str="3">
+            <span class="pluck-title">String 4 (High Sa)</span>
+            <span class="pluck-sub">Tara Sa</span>
+          </button>
+        </div>
+
+        <!-- 3 Side Tala Strings (Pakkasani) Pluck Station -->
+        <div class="tala-pluck-row">
+          <span style="font-size: 0.8rem; font-weight: bold; color: var(--gold-light);">Tala Strings (Pakkasani):</span>
+          <button class="pluck-btn tala-pluck" data-tala-idx="0">Pa (1)</button>
+          <button class="pluck-btn tala-pluck" data-tala-idx="1">Sa (2)</button>
+          <button class="pluck-btn tala-pluck" data-tala-idx="2">Tara Sa (3)</button>
+          <button class="pluck-btn tala-pluck strum-all" data-tala-idx="-1">✨ Full Strum (Space)</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- View B: Mobile Pocket Matrix View -->
+    <section id="pocket-view" class="pocket-matrix-view" style="display: none;">
+      <div id="pocket-octaves-container"></div>
+    </section>
+
+    <!-- Real-time Visualizer Canvas -->
+    <section>
+      <canvas id="visualizer-canvas" class="visualizer-canvas"></canvas>
+    </section>
+
+  </main>
+
+  <!-- Footer Status Bar -->
+  <footer class="footer-status">
+    <div>
+      <span>Active Swara: </span>
+      <span id="active-swara-info" class="note-display">Tap fret or right-hand pluck zone to play</span>
+    </div>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <button id="keyboard-help-btn" class="btn" style="padding: 0.2rem 0.6rem; font-size: 0.75rem;">⌨️ Keyboard Map</button>
+      <span>Web Audio Synthesizer • Javari String Resonator</span>
+    </div>
+  </footer>
+
+  <!-- Modal: Keyboard Shortcuts Map -->
+  <div id="keyboard-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="color: var(--gold-primary); font-family: var(--font-display);">Veena Keyboard Shortcuts</h3>
+        <button id="close-modal-btn" class="btn" style="padding: 0.2rem 0.5rem;">✕</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.85rem; color: var(--text-main);">
+        <div><strong>Left Hand Frets (Madhya Octave):</strong> Keys <code>A</code>, <code>S</code>, <code>D</code>, <code>F</code>, <code>G</code>, <code>H</code>, <code>J</code>, <code>K</code>, <code>L</code></div>
+        <div><strong>High Octave Frets:</strong> Keys <code>Q</code>, <code>W</code>, <code>E</code>, <code>R</code>, <code>T</code>, <code>Y</code></div>
+        <div><strong>Right-Hand Pluck Triggers:</strong> Keys <code>Z</code> (Str 1), <code>X</code> (Str 2), <code>C</code> (Str 3), <code>V</code> (Str 4)</div>
+        <div><strong>Tala Side Strings:</strong> Keys <code>1</code> (Pa), <code>2</code> (Sa), <code>3</code> (High Sa), <code>Spacebar</code> (Full Strum)</div>
+        <div><strong>Gamaka Pitch Bend:</strong> Hold <code>Shift</code> while pressing keys to bend pitch.</div>
+        <div><strong>Tanpura Drone:</strong> Key <code>M</code></div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
